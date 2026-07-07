@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Наш второй семестр</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128147;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+--sky-top:#eef3fb;
+--sky-mid:#f7f1f6;
+--sky-bottom:#fdf2ee;
+--cloud-pink:#f6d8d2;
+--cloud-blue:#d9e6f7;
+--cloud-lilac:#e7ddf3;
+--glass-bg: rgba(255,255,255,0.5);
+--glass-border: rgba(255,255,255,0.85);
+--gold:#c8924f;
+--pink:#dd8f86;
+--ink:#352f3d;
+--ink-muted:#7a7286;
+--error-bg:#fbe4e1;
+--error-text:#b1503f;
+--serif:'Playfair Display', Georgia, serif;
+--sans:'Montserrat', system-ui, sans-serif;
+--mono:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:1.5rem;
+font-family:var(--sans);
+color:var(--ink);
+background:linear-gradient(160deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-bottom));
+overflow:hidden;
+position:relative;
+}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;}
+.orb1{width:320px;height:320px;background:var(--cloud-pink);top:-90px;left:-70px;}
+.orb2{width:380px;height:380px;background:var(--cloud-blue);bottom:-120px;right:-90px;}
+.orb3{width:260px;height:260px;background:var(--cloud-lilac);top:42%;left:62%;}
+.card{
+position:relative;z-index:1;
+width:100%;max-width:26rem;
+background:var(--glass-bg);
+border:1px solid var(--glass-border);
+border-radius:1.5rem;
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+box-shadow:0 20px 60px rgba(120,100,110,0.18);
+padding:2.75rem 2.25rem;
+text-align:center;
+}
+.eyebrow{
+font-family:var(--mono);
+font-size:.7rem;
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:.9rem;
+}
+h1{
+font-family:var(--serif);
+font-size:1.55rem;
+font-weight:700;
+line-height:1.35;
+margin:0 0 1.1rem;
+color:var(--ink);
+}
+.question{
+font-size:.92rem;
+color:var(--ink-muted);
+line-height:1.6;
+margin:0 0 1.6rem;
+}
+.hint{
+display:block;
+font-family:var(--mono);
+font-size:.72rem;
+color:var(--pink);
+margin-top:.4rem;
+letter-spacing:.02em;
+}
+.input{
+width:100%;
+padding:.8rem 1rem;
+font-size:1.05rem;
+font-family:var(--mono);
+letter-spacing:.2em;
+text-align:center;
+border:1px solid rgba(120,100,110,.25);
+border-radius:.85rem;
+background:rgba(255,255,255,.6);
+color:var(--ink);
+margin-bottom:1rem;
+transition:border-color .15s ease, box-shadow .15s ease;
+}
+.input::placeholder{color:var(--ink-muted);letter-spacing:.08em;}
+.input:focus{
+outline:none;
+border-color:var(--gold);
+box-shadow:0 0 0 3px rgba(200,146,79,.18);
+}
+.button{
+width:100%;
+padding:.85rem 1rem;
+font-size:.9rem;
+font-family:var(--sans);
+font-weight:600;
+letter-spacing:.03em;
+border:none;
+border-radius:.85rem;
+background:linear-gradient(135deg, var(--gold), var(--pink));
+color:#fff;
+cursor:pointer;
+transition:transform .05s ease, opacity .15s ease;
+}
+.button:hover{opacity:.92;}
+.button:active{transform:translateY(1px);}
+.alert{
+display:none;
+margin-bottom:1rem;
+padding:.65rem .9rem;
+border-radius:.7rem;
+background:var(--error-bg);
+color:var(--error-text);
+font-size:.82rem;
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+<span class="orb orb1"></span>
+<span class="orb orb2"></span>
+<span class="orb orb3"></span>
+</div>
+
+<div class="card">
+<div class="eyebrow">Наш второй семестр · личное</div>
+<h1>Это местечко только для нас двоих</h1>
+<div class="alert" data-id="alert">Неверная дата, попробуй ещё раз</div>
+<p class="question">
+Когда у нас с тобой закончились экзамены в этом году?
+<span class="hint">дата (день месяц год), без точек</span>
+</p>
+<input class="input" data-id="password" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="ДДММГГГГ" autocomplete="off" />
+<button class="button" data-id="button" type="button">Войти</button>
+</div>
+
+<script type="module">
+class PasswordGate {
+constructor() {
+this.elements = {
+alert: document.querySelector('[data-id="alert"]'),
+password: document.querySelector('[data-id="password"]'),
+button: document.querySelector('[data-id="button"]')
+};
+this.init();
+}
+init() {
+this.elements.button.addEventListener('click', () => this.handleSubmit());
+this.elements.password.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+this.handleSubmit();
+}
+});
+}
+async handleSubmit() {
+const password = this.elements.password.value.trim();
+if (!password) return;
+await this.login(password);
+}
+async hashPassword(password) {
+const encoder = new TextEncoder();
+const data = encoder.encode(password);
+const hashBuffer = await crypto.subtle.digest('SHA-1', data);
+const hashArray = Array.from(new Uint8Array(hashBuffer));
+return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async login(password) {
+const hash = await this.hashPassword(password);
+const url = hash + '/index.html';
+try {
+const response = await fetch(url);
+if (response.status >= 200 && response.status < 400) {
+window.location = url;
+} else {
+this.handleError();
+}
+} catch (error) {
+this.handleError();
+}
+}
+handleError() {
+this.elements.alert.style.display = 'block';
+this.elements.password.value = '';
+this.elements.password.focus();
+}
+}
+new PasswordGate();
+</script>
+</body>
+</html>
